@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  /* Ancho máximo del contenido — la app no crece más allá de esto */
+  --app-max-w: 1200px;
+
+  /* Layout — escala fluida sin breakpoints */
+  --app-px: clamp(16px, 4vw, 48px);
+  --app-header-pt: clamp(16px, 3.5vw, 32px);
+  --content-pt: clamp(16px, 4.5vw, 36px);
+  --stat-gap: clamp(12px, 2.5vw, 16px);
+  --chart-gap: clamp(14px, 3vw, 24px);
+  --card-pad: clamp(12px, 3vw, 22px);
+  --panel-pad: clamp(16px, 3.5vw, 26px);
+  --form-pad: clamp(16px, 5vw, 32px);
+  --auth-pad: clamp(14px, 3.5vw, 24px);
+  --auth-card-pad: clamp(20px, 6vw, 36px);
+  --auth-logo-mb: clamp(20px, 5vw, 36px);
+
+  /* Tipografía fluida */
+  --header-title-fs: clamp(16px, 2vw, 22px);
+  --dash-stat-fs: clamp(16px, 2.5vw, 28px);
+  --dash-stat-fs-sm: clamp(14px, 2vw, 22px);
+  --comp-stat-fs: clamp(15px, 2vw, 22px);
+  --tab-fs: clamp(12px, 1.4vw, 14px);
+  --month-fs: clamp(18px, 2.5vw, 28px);
+  --donut-label-fs: clamp(9px, 1vw, 11px);
+  --donut-total-fs: clamp(13px, 1.8vw, 18px);
+  --auth-title-fs: clamp(20px, 3vw, 28px);
+  --budget-fs: clamp(20px, 2.5vw, 28px);
+
+  /* Sizing fluido */
+  --month-minw: clamp(160px, 20vw, 240px);
+  --donut-size: clamp(140px, 18vw, 220px);
+  --tab-minw: clamp(80px, 10vw, 140px);
+  --tab-pad: clamp(9px, 1.2vw, 12px) clamp(6px, 1vw, 12px);
+
+  /* Grids auto-fit — colapsan solos sin breakpoints */
+  --grid-4: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+  --form-grid: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  --grid-chart: 1fr 1.4fr;
+}
+
+/* Solo los overrides que no se pueden expresar con clamp() */
+@media (max-width: 640px) {
+  :root {
+    --grid-chart: 1fr;
+    --tab-minw: 0px;
+    --tab-fs: clamp(10px, 2.5vw, 13px);
+    --month-minw: clamp(140px, 35vw, 200px);
+    --donut-size: clamp(130px, 32vw, 180px);
+  }
+}
+
+.hide-mobile { }
+.donut-flex {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+@media (max-width: 640px) {
+  .hide-mobile { display: none !important; }
+  .donut-flex {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  /* Settings Modal — centered on mobile */
+  .settings-overlay {
+    padding: 16px !important;
+    align-items: center !important;
+  }
+  .settings-modal {
+    border-radius: 16px !important;
+    max-width: 100% !important;
+    max-height: 82dvh !important;
+    padding: 20px !important;
+  }
+  .weight-card-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+  .budget-input {
+    width: auto !important;
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+  /* Trend chart labels */
+  .trend-ytick { display: none; }
+  .trend-xtick { font-size: 20; }
+  .trend-peak-label { font-size: 22; }
+}
+
+html {
+  background: #F5F5F5;
+}
+html.dark {
+  background: #0A0A0A;
+}
+body {
+  background: inherit;
+  margin: 0;
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bottom);
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+* { box-sizing: border-box; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseDot {
+  0%, 100% { r: 4; opacity: 1; }
+  50%       { r: 6.5; opacity: 0.65; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Prevent iOS auto-zoom on focused inputs (requires font-size >= 16px) */
+input, select, textarea { font-size: 16px; }
+input:focus, select:focus, button:focus, textarea:focus { outline: none; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(120,120,120,0.3); border-radius: 3px; }
