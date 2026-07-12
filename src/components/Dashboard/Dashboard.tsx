@@ -63,7 +63,7 @@ export default function Dashboard({ monthExpenses, selectedMonth, categories, to
 
   // Donut chart
   const circumference = 2 * Math.PI * 70;
-  const GAP = 3;
+  const GAP = 1.5;
   const donutSegments = useMemo(() => {
     let cum = 0;
     return catTotals.map(c => {
@@ -163,7 +163,7 @@ export default function Dashboard({ monthExpenses, selectedMonth, categories, to
             DISTRIBUCIÓN POR CATEGORÍA
           </div>
           {catTotals.length > 0 ? (
-            <div className="donut-flex">
+            <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 20, flexWrap: 'nowrap' }}>
               <div style={{ position: 'relative', width: 'var(--donut-size)', height: 'var(--donut-size)', flexShrink: 0 }}>
                 <svg viewBox="0 0 200 200" style={{ width: '100%', height: '100%' }}>
                   <g transform="rotate(-90 100 100)">
@@ -181,13 +181,13 @@ export default function Dashboard({ monthExpenses, selectedMonth, categories, to
                   <div style={{ fontSize: 'var(--donut-total-fs)', fontWeight: 700, color: 'var(--text)' }}>{fmt(totalSpent)}</div>
                 </div>
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 10, flex: 1, minWidth: 160 }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8, flex: 1, minWidth: 0 }}>
                 {donutSegments.map((seg, i) => (
-                  <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 14 }}>
-                    <div style={{ width: 10, height: 10, borderRadius: '50%', background: seg.color, flexShrink: 0 }} />
-                    <div style={{ flex: 1, color: 'var(--text)' }}>{categories.find(c => c.name === seg.name)?.emoji ? `${categories.find(c => c.name === seg.name)!.emoji} ` : ''}{seg.name}</div>
-                    <div style={{ color: 'var(--textMuted)' }}>{seg.pct}%</div>
-                    <div style={{ fontWeight: 600, minWidth: 80, textAlign: 'right', color: 'var(--text)' }}>{fmt(seg.total)}</div>
+                  <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13 }}>
+                    <div style={{ width: 8, height: 8, borderRadius: '50%', background: seg.color, flexShrink: 0 }} />
+                    <div style={{ flex: 1, color: 'var(--text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{categories.find(c => c.name === seg.name)?.emoji ? `${categories.find(c => c.name === seg.name)!.emoji} ` : ''}{seg.name}</div>
+                    <div style={{ color: 'var(--textMuted)', flexShrink: 0 }}>{seg.pct}%</div>
+                    <div style={{ fontWeight: 600, flexShrink: 0, minWidth: 70, textAlign: 'right', color: 'var(--text)' }}>{fmt(seg.total)}</div>
                   </div>
                 ))}
               </div>

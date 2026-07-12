@@ -43,7 +43,7 @@
   /* Grids auto-fit — colapsan solos sin breakpoints */
   --grid-4: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
   --form-grid: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
-  --grid-chart: 1fr 1.4fr;
+  --grid-chart: 1fr 1fr;
 }
 
 /* Solo los overrides que no se pueden expresar con clamp() */
@@ -53,24 +53,13 @@
     --tab-minw: 0px;
     --tab-fs: clamp(10px, 2.5vw, 13px);
     --month-minw: clamp(140px, 35vw, 200px);
-    --donut-size: clamp(130px, 32vw, 180px);
+    --donut-size: 110px;
   }
 }
 
 .hide-mobile { }
-.donut-flex {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  flex-wrap: wrap;
-}
 @media (max-width: 640px) {
   .hide-mobile { display: none !important; }
-  .donut-flex {
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-  }
   /* Settings Modal — centered on mobile */
   .settings-overlay {
     padding: 16px !important;
