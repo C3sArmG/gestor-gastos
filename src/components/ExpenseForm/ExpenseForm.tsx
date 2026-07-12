@@ -51,7 +51,11 @@ export default function ExpenseForm({ categories, onSubmit }: Props) {
         notes: note.trim() || undefined,
         paymentMethod: paymentId,
       });
-      setAmount(''); setNote('');
+      setAmount('');
+      setNote('');
+      setCatName(categories[0]?.name ?? '');
+      setPaymentId('efectivo');
+      setDate(todayStr());
       setJustAdded(true);
       setTimeout(() => setJustAdded(false), 2200);
     } finally {

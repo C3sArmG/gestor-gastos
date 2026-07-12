@@ -63,11 +63,13 @@ export default function Dashboard({ monthExpenses, selectedMonth, categories, to
 
   // Donut chart
   const circumference = 2 * Math.PI * 70;
+  const GAP = 3;
   const donutSegments = useMemo(() => {
     let cum = 0;
     return catTotals.map(c => {
       const pct = totalSpent > 0 ? c.total / totalSpent : 0;
-      const dasharray = `${pct * circumference} ${(1 - pct) * circumference}`;
+      const arcLen = Math.max(0, pct * circumference - GAP);
+      const dasharray = `${arcLen} ${circumference - arcLen}`;
       const dashoffset = `-${cum * circumference}`;
       cum += pct;
       return { ...c, dasharray, dashoffset, pct: Math.round(pct * 100) };
@@ -167,7 +169,7 @@ export default function Dashboard({ monthExpenses, selectedMonth, categories, to
                   <g transform="rotate(-90 100 100)">
                     {donutSegments.map((seg, i) => (
                       <circle key={i} cx="100" cy="100" r="70" fill="none"
-                        stroke={seg.color} strokeWidth="34"
+                        stroke={seg.color} strokeWidth="26"
                         strokeDasharray={seg.dasharray}
                         strokeDashoffset={seg.dashoffset}
                       />
