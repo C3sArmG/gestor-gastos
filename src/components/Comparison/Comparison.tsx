@@ -63,6 +63,10 @@ export default function Comparison({ expenses, categories, selectedMonth, compar
   const panelStyle: CSSProperties = {
     background: 'var(--panel)', borderRadius: 14, padding: 'var(--card-pad)', boxShadow: 'var(--shadow)',
   };
+  const cardStyle: CSSProperties = {
+    ...panelStyle,
+    display: 'flex', flexDirection: 'column', justifyContent: 'center',
+  };
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
@@ -90,7 +94,7 @@ export default function Comparison({ expenses, categories, selectedMonth, compar
           { label: 'VARIACIÓN vs ANT.',  value: variation !== null ? `${variation > 0 ? '+' : ''}${variation.toFixed(1)}%` : '—',
             color: variation !== null ? (variation > 0 ? VARIATION_UP_COLOR : '#7C9473') : 'var(--text)' },
         ].map(card => (
-          <div key={card.label} style={panelStyle}>
+          <div key={card.label} style={cardStyle}>
             <div style={{ fontSize: 11, letterSpacing: '0.06em', fontWeight: 600, color: 'var(--textMuted)' }}>{card.label}</div>
             <div style={{ fontSize: 'var(--comp-stat-fs)', fontWeight: 700, marginTop: 8, color: card.color ?? 'var(--text)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{card.value}</div>
           </div>

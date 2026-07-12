@@ -164,11 +164,17 @@ export default function VoiceCapture({ categories, onConfirm, onClose }: Props) 
     rec.onerror = (e) => {
       if (e.error === 'no-speech') {
         setState('done');
-      } else if (e.error === 'not-allowed') {
-        setErrorMsg('Permiso de micrófono denegado. Actívalo en Ajustes → Gestor de Gastos → Micrófono.');
+      } else if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+        setErrorMsg('Permiso de micrófono denegado. Actívalo en la configuración de tu navegador o del sistema.');
+        setState('error');
+      } else if (e.error === 'network') {
+        setErrorMsg('Sin conexión. El reconocimiento de voz necesita internet activo. Verifica tu red e intenta de nuevo.');
+        setState('error');
+      } else if (e.error === 'audio-capture') {
+        setErrorMsg('No se pudo acceder al micrófono. Verifica que no esté en uso por otra aplicación.');
         setState('error');
       } else {
-        setErrorMsg(`Error de reconocimiento: ${e.error}`);
+        setErrorMsg(`Error al reconocer voz (${e.error}). Intenta recargar la página.`);
         setState('error');
       }
     };
@@ -192,12 +198,13 @@ export default function VoiceCapture({ categories, onConfirm, onClose }: Props) 
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       stream.getTracks().forEach(t => t.stop());
     } catch {
-      // Permission denied via getUserMedia
-      setErrorMsg('Permiso de micrófono denegado. Actívalo en Ajustes → Gestor de Gastos → Micrófono.');
+      setErrorMsg('Permiso de micrófono denegado. Actívalo en la configuración de tu navegador o del sistema.');
       setState('error');
       return;
     }
 
+    // Wait for OS to release the mic before SpeechRecognition claims it (needed on mobile)
+    await new Promise(r => setTimeout(r, 200));
     startRecognition();
   };
 

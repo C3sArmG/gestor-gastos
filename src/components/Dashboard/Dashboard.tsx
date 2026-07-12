@@ -117,6 +117,7 @@ export default function Dashboard({ monthExpenses, selectedMonth, categories, to
 
   const cardStyle: CSSProperties = {
     background: 'var(--panel)', borderRadius: 14, padding: 'var(--card-pad)', boxShadow: 'var(--shadow)',
+    display: 'flex', flexDirection: 'column', justifyContent: 'center',
   };
   const panelStyle: CSSProperties = {
     background: 'var(--panel)', borderRadius: 14, padding: 'var(--panel-pad)', boxShadow: 'var(--shadow)',
